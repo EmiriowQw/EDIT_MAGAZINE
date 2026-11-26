@@ -1,0 +1,557 @@
+.edition-hero {
+  background: #251e1b;
+  color: #fffaf4;
+}
+
+.edition-stage {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(500px, 110vw, 620px);
+  padding-block: 54px 34px;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+
+.edition-stage .edition-photo,
+.edition-shade {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: auto;
+  z-index: -2;
+}
+
+.edition-stage .edition-photo {
+  background: transparent;
+}
+
+.edition-stage .edition-photo[data-entering] {
+  animation: edition-fade-in 460ms ease-out both;
+}
+
+.edition-shade {
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgb(28 22 20 / 97%) 2%,
+    rgb(28 22 20 / 85%) 25%,
+    transparent 70%
+  );
+}
+
+.edition-copy {
+  pointer-events: none;
+}
+
+.edition-copy .eyebrow {
+  letter-spacing: 0.19em;
+  margin-bottom: 13px;
+  color: #f4e8de;
+}
+
+.edition-words {
+  animation: edition-fade-in 380ms ease-out both;
+}
+
+.edition-copy h1 {
+  color: inherit;
+  font-size: clamp(4.25rem, 13.8vw, 6.125rem);
+  line-height: 0.86;
+  letter-spacing: -0.043em;
+  margin: 0 0 clamp(1.75rem, 0.28em, 2.75rem);
+}
+
+.edition-copy h1 em,
+.lookbook-header h2 em {
+  font-weight: inherit;
+}
+
+.edition-copy p {
+  color: #fff3e9;
+  font-size: 0.875rem;
+  max-width: 28ch;
+  min-block-size: 2lh;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+.edition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 17px;
+  pointer-events: auto;
+  width: fit-content;
+}
+
+.edition-primary,
+.edition-secondary {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  transition:
+    color 180ms,
+    background 180ms;
+}
+
+.edition-primary {
+  color: #26201d;
+  background: #f9f4ed;
+  padding-inline: 13px;
+}
+
+.edition-primary:hover {
+  background: #e7d7ca;
+}
+
+.edition-secondary {
+  color: #fffaf4;
+}
+
+.edition-secondary:hover {
+  color: #e6c7b8;
+}
+
+.edition-hero :focus-visible,
+.lookbook :focus-visible {
+  outline-color: #f1d3bd;
+  outline-offset: 3px;
+}
+
+.edition-navigation {
+  border-top: 1px solid #ffffff27;
+}
+
+.edition-choices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: min(100% - 32px, 54rem);
+  margin-inline: auto;
+}
+
+.edition-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 70px;
+  padding: 7px 5px;
+  color: #e2d7cf;
+  font-size: clamp(0.72rem, 2.7vw, 0.9rem);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 180ms,
+    background-color 180ms,
+    border-color 180ms;
+}
+
+.edition-choice:hover,
+.edition-choice[aria-pressed="true"] {
+  color: #fffaf4;
+  background: #ffffff10;
+}
+
+.edition-choice[aria-pressed="true"] {
+  border-bottom-color: #e5bea5;
+}
+
+.edition-choice-photo {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  width: 42px;
+  height: 40px;
+  flex: none;
+}
+
+.edition-choice-photo img {
+  object-fit: cover;
+}
+
+.lookbook {
+  background: #2b2421;
+  color: #faf4ec;
+  padding-block: 52px;
+  scroll-margin-top: 95px;
+}
+
+.lookbook-header {
+  margin-bottom: 22px;
+}
+
+.lookbook-header h2 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+  margin: 0 0 20px;
+  letter-spacing: -0.035em;
+}
+
+.lookbook-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.lookbook-choices button {
+  color: #e0d3c9;
+  min-height: 44px;
+  padding: 0 3px;
+  border-bottom: 1px solid #ffffff3d;
+  font-size: 0.8125rem;
+  transition:
+    color 170ms,
+    border-color 170ms;
+}
+
+.lookbook-choices button:hover,
+.lookbook-choices button[aria-pressed="true"] {
+  color: #fffaf4;
+  border-bottom-color: #e5bea5;
+}
+
+.lookbook-spread {
+  display: grid;
+  gap: 0;
+}
+
+.lookbook-photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #3e312b;
+}
+
+.lookbook-photo img {
+  object-fit: cover;
+  animation: edition-fade-in 360ms ease-out both;
+}
+
+.lookbook-spot {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.lookbook-spot span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #fffaf4;
+  border-radius: 50%;
+  background: #2b2421e8;
+  color: #fffaf4;
+  transition:
+    background-color 180ms,
+    color 180ms,
+    transform 180ms;
+}
+
+.lookbook-spot[aria-pressed="true"] span,
+.lookbook-spot:hover span {
+  color: #2b2421;
+  background: #fffaf4;
+  transform: scale(1.1);
+}
+
+.lookbook-panel {
+  background: #f3eae0;
+  color: #2b2421;
+  padding: 20px;
+}
+
+.lookbook-panel :focus-visible {
+  outline-color: #694538;
+}
+
+.lookbook-panel-label {
+  display: block;
+  color: #694e42;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 9px;
+}
+
+.lookbook-pieces {
+  display: grid;
+  margin-bottom: 15px;
+}
+
+.lookbook-pieces button {
+  min-height: 44px;
+  padding: 5px 9px;
+  text-align: left;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid #d8c8bb;
+}
+
+.lookbook-pieces button[aria-pressed="true"],
+.lookbook-pieces button:hover {
+  background: #e8d9cb;
+}
+
+.lookbook-pieces button[aria-pressed="true"] {
+  border-inline-start: 2px solid #7d4939;
+  font-weight: 650;
+}
+
+.lookbook-product {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 24px);
+  animation: edition-copy-in 250ms ease-out both;
+}
+
+.lookbook-product-image {
+  position: relative;
+  flex: 0 0 clamp(67px, 12vw, 132px);
+  aspect-ratio: 4 / 5;
+  background: #e8d9cb;
+}
+
+.lookbook-product-image img {
+  object-fit: cover;
+}
+
+.lookbook-price {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.lookbook-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lookbook-disclosure {
+  margin: 16px 0 0;
+  color: #694e42;
+  font-size: 0.75rem;
+}
+
+.product-image-wrap .product-editorial-photo {
+  display: none;
+}
+
+.quick-view-trigger {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  z-index: 2;
+  color: #2b2421;
+  background: #faf4ec;
+  font-size: 0.75rem;
+  transition:
+    background-color 170ms,
+    opacity 200ms,
+    transform 200ms;
+}
+
+.quick-view-trigger span {
+  display: none;
+}
+
+.quick-view-trigger:hover {
+  background: #ebddd1;
+}
+
+.quick-view-dialog {
+  width: min(720px, calc(100% - 24px));
+}
+
+.quick-view-dialog .dialog-heading {
+  font-size: clamp(1.7rem, 4.5vw, 2.7rem);
+}
+
+.quick-view-content {
+  display: grid;
+  align-items: center;
+  gap: 18px;
+}
+
+.quick-view-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 38dvh;
+  background: #ede4db;
+}
+
+.quick-view-image img {
+  object-fit: cover;
+}
+
+.quick-view-info p {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.quick-view-info .quick-view-price {
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+.quick-view-link {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.gallery-main > img[data-entering] {
+  animation: edition-fade-in 300ms ease-out both;
+}
+
+@keyframes edition-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes edition-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 600px) {
+  .edition-stage {
+    min-height: clamp(530px, 49vw, 780px);
+    align-items: center;
+  }
+  .edition-shade {
+    background: linear-gradient(
+      90deg,
+      rgb(25 19 17 / 89%) 1%,
+      rgb(25 19 17 / 76%) 29%,
+      rgb(25 19 17 / 20%) 59%,
+      transparent 76%
+    );
+  }
+  .edition-copy h1 {
+    font-size: clamp(5.4rem, 9vw, 10.5rem);
+  }
+  .edition-copy p {
+    max-width: 36ch;
+    font-size: 1rem;
+    margin-bottom: 27px;
+  }
+  .edition-primary {
+    padding-inline: 22px;
+  }
+  .edition-choice {
+    padding-inline: 12px;
+  }
+  .edition-choice-photo {
+    display: block;
+  }
+  .quick-view-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .quick-view-image {
+    max-height: 58dvh;
+  }
+}
+
+@media (min-width: 800px) {
+  .lookbook {
+    padding-block: clamp(64px, 7vw, 105px);
+  }
+  .lookbook-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+  .lookbook-header h2 {
+    margin: 0;
+  }
+  .lookbook-spread {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  }
+  .lookbook-photo {
+    align-self: center;
+  }
+  .lookbook-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(24px, 4vw, 56px);
+  }
+  .lookbook-pieces {
+    margin-bottom: 22px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-image-wrap .product-editorial-photo {
+    display: block;
+    opacity: 0;
+    transition:
+      opacity 300ms ease,
+      transform 400ms ease;
+  }
+  .product-image-wrap:hover .product-editorial-photo,
+  .product-image-wrap:focus-within .product-editorial-photo {
+    opacity: 1;
+  }
+  .quick-view-trigger {
+    transform: translateY(4px);
+    opacity: 0;
+    padding-inline: 10px;
+  }
+  .product-image-wrap:hover .quick-view-trigger,
+  .product-image-wrap:focus-within .quick-view-trigger {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .quick-view-trigger span {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edition-stage .edition-photo[data-entering],
+  .edition-words,
+  .lookbook-photo img,
+  .lookbook-product,
+  .gallery-main > img[data-entering] {
+    animation: none;
+  }
+}
